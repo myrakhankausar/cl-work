@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoDaddy</title>
+    <style>
+      :root {
+        --teal: #00838c;
+        --dark-teal: #09757a;
+        --light-teal: #d8efef;
+        --black: #111111;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--black);
+        background-color: var(--white);
+        line-height: 1.6;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        background-color: var(--white);
+        border-bottom: 1px solid #e0e0e0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      header .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--teal);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--black);
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: var(--teal);
+      }
+
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4rem 2rem;
+        background-color: var(--light-teal);
+      }
+
+      .hero-text {
+        flex: 1 1 400px;
+        padding-right: 2rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-text p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .domain-search {
+        display: flex;
+        max-width: 500px;
+        border: 2px solid var(--teal);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .domain-search input {
+        flex: 1;
+        padding: 1rem;
+        border: none;
+        font-size: 1rem;
+      }
+
+      .domain-search button {
+        background-color: var(--teal);
+        color: var(--white);
+        padding: 1rem 2rem;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background-color 0.3s;
+      }
+
+      .domain-search button:hover {
+        background-color: var(--dark-teal);
+      }
+
+      .hero-image {
+        flex: 1 1 400px;
+        text-align: center;
+      }
+
+      .hero-image img {
+        max-width: 100%;
+        border-radius: 12px;
+      }
+
+      .promo-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        padding: 4rem 2rem;
+      }
+
+      .promo-card {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        color: var(--white);
+      }
+
+      .promo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .promo-card .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 1rem;
+      }
+
+      .promo-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .promo-card p {
+        font-size: 1rem;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 4rem 2rem;
+      }
+
+      .feature {
+        background: var(--white);
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .feature h3 {
+        color: var(--teal);
+        margin-bottom: 1rem;
+      }
+
+      footer {
+        background-color: var(--black);
+        color: var(--white);
+        padding: 3rem 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 2rem;
+      }
+
+      .footer-grid h4 {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .footer-grid ul {
+        list-style: none;
+      }
+
+      .footer-grid li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-grid a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .footer-grid a:hover {
+        text-decoration: underline;
+      }
+
+      .footer-bottom {
+        margin-top: 2rem;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #ccc;
+      }
+      .scroll-gallery {
+        margin: 60px auto;
+        overflow: hidden;
+      }
+
+      .scroll-container {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* скрыть скроллбар Firefox */
+      }
+
+      .scroll-container::-webkit-scrollbar {
+        display: none; /* скрыть скроллбар Chrome/Safari */
+      }
+
+      .slide {
+        flex: 0 0 80%;
+        scroll-snap-align: center;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .slide img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">GoDaddy</div>
+      <nav>
+        <ul>
+          <li><a href="#">Domains</a></li>
+          <li><a href="#">Websites</a></li>
+          <li><a href="#">Hosting</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Email & Marketing</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Find your perfect domain name</h1>
+        <p>Get online with a domain name as unique as you are.</p>
+        <div class="domain-search">
+          <input type="text" placeholder="Search for your domain..." />
+          <button>Search</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://picsum.photos/600/400" alt="Hero Image" />
+      </div>
+    </section>
+
+    <section class="promo-section">
+      <div class="promo-card">
+        <img src="https://picsum.photos/600/400?1" alt="Promo 1" />
+        <div class="overlay">
+          <h3>Build Your Website</h3>
+          <p>Easy tools to get your business online fast.</p>
+        </div>
+      </div>
+      <div class="promo-card">
+        <img src="https://picsum.photos/600/400?2" alt="Promo 2" />
+        <div class="overlay">
+          <h3>Powerful Hosting</h3>
+          <p>Reliable hosting for projects of any size.</p>
+        </div>
+      </div>
+      <div class="promo-card">
+        <img src="https://picsum.photos/600/400?3" alt="Promo 3" />
+        <div class="overlay">
+          <h3>Marketing Tools</h3>
+          <p>Grow your audience with professional campaigns.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-gallery">
+      <div class="scroll-container">
+        <div class="slide">
+          <img src="https://picsum.photos/800/400?random=1" alt="slide 1" />
+        </div>
+        <div class="slide">
+          <img src="https://picsum.photos/800/400?random=2" alt="slide 2" />
+        </div>
+        <div class="slide">
+          <img src="https://picsum.photos/800/400?random=3" alt="slide 3" />
+        </div>
+        <div class="slide">
+          <img src="https://picsum.photos/800/400?random=4" alt="slide 4" />
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h3>Website Builder</h3>
+        <p>Quickly create your site with our easy-to-use builder.</p>
+      </div>
+      <div class="feature">
+        <h3>Hosting</h3>
+        <p>Reliable and fast hosting plans for any project.</p>
+      </div>
+      <div class="feature">
+        <h3>SSL Security</h3>
+        <p>Protect your website and visitors with trusted SSL.</p>
+      </div>
+      <div class="feature">
+        <h3>Email Marketing</h3>
+        <p>Grow your audience with professional email campaigns.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#">Domains</a></li>
+            <li><a href="#">Hosting</a></li>
+            <li><a href="#">Websites</a></li>
+            <li><a href="#">Marketing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Guides</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 GoDaddy Clone. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>
